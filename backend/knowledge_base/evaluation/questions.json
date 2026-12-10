@@ -1,0 +1,68 @@
+
+{
+  "dataset_name": "AI DevOps Assistant RAG Evaluation",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How do I troubleshoot a Kubernetes pod stuck in Pending state?",
+      "expected_section": "2. Pod Stuck in Pending",
+      "expected_keywords": ["describe pod", "events", "scheduling"]
+    },
+    {
+      "id": 2,
+      "question": "What does CrashLoopBackOff mean in Kubernetes?",
+      "expected_section": "4. CrashLoopBackOff",
+      "expected_keywords": ["container", "restarts", "previous logs"]
+    },
+    {
+      "id": 3,
+      "question": "How can I investigate an ImagePullBackOff error?",
+      "expected_section": "3. ImagePullBackOff",
+      "expected_keywords": ["image", "registry", "pull"]
+    },
+    {
+      "id": 4,
+      "question": "Which command shows detailed information about a Kubernetes pod?",
+      "expected_section": "1. Initial Investigation",
+      "expected_keywords": ["kubectl describe pod"]
+    },
+    {
+      "id": 5,
+      "question": "How can I check logs from a previously crashed container?",
+      "expected_section": "4. CrashLoopBackOff",
+      "expected_keywords": ["kubectl logs", "--previous"]
+    },
+    {
+      "id": 6,
+      "question": "How do I view Kubernetes events sorted by timestamp?",
+      "expected_section": "1. Initial Investigation",
+      "expected_keywords": ["kubectl get events", "sort-by"]
+    },
+    {
+      "id": 7,
+      "question": "How can I check restart history for a Kubernetes pod?",
+      "expected_section": "4. CrashLoopBackOff",
+      "expected_keywords": ["restart count", "describe pod"]
+    },
+    {
+      "id": 8,
+      "question": "What should I investigate when a Kubernetes container repeatedly crashes?",
+      "expected_section": "4. CrashLoopBackOff",
+      "expected_keywords": ["exit code", "application logs", "container configuration"]
+    },
+    {
+      "id": 9,
+      "question": "How can I troubleshoot a pod that cannot download its container image?",
+      "expected_section": "3. ImagePullBackOff",
+      "expected_keywords": ["image name", "registry", "image pull"]
+    },
+    {
+      "id": 10,
+      "question": "What information should I collect before troubleshooting a failing pod?",
+      "expected_section": "1. Initial Investigation",
+      "expected_keywords": ["pod status", "events", "logs"]
+    }
+  ]
+}
+
