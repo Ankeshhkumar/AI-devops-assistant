@@ -8,5 +8,5 @@ openai==3.66.0
 redis==8.2.0
 prometheus-fastapi-instrumentator==8.1.1
 fastembed==0.9.1
-numpy==2.5.5
+numpy==2.2.6
 
