@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ankeshhkumar/ai-devops-assistant:e7c943621a32bf6e397700178e336f9b05f15d96
+          image: ankeshhkumar/ai-devops-assistant:a5b04c618b8bda7bfe9ea87150de351a246888a1
           imagePullPolicy: IfNotPresent
 
           ports:
