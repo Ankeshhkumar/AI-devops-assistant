@@ -12,6 +12,7 @@ spec:
       labels:
         app: ai-backend
     spec:
+      serviceAccountName: ai-backend
       containers:
         - name: backend
           image: ankeshhkumar/ai-devops-assistant:e69547163efee2898d4314d58d82320469f2cf4a
