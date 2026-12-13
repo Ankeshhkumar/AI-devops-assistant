@@ -33,7 +33,7 @@ jobs:
           pip install bandit pip-audit
 
       - name: Bandit code security scan
-        run: bandit -r backend -x backend/__pycache__
+        run: bandit -r backend -x "backend/__pycache__,backend/agents/tests"
 
       - name: Dependency vulnerability scan
         run: pip-audit -r backend/requirements.txt

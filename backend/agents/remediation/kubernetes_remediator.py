@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 
 from kubernetes import client, config
 from kubernetes.config.config_exception import ConfigException
+import logging
+logger = logging.getLogger(__name__)
 
 from agents.config import (
     KUBERNETES_NAMESPACE,
@@ -156,9 +158,11 @@ def remediate_kubernetes_issue(
                 error=str(exc)[:4000],
             )
         except Exception:
-            # Preserve the original failure. The approval remains
-            # EXECUTING if the failure could not be recorded.
-            pass
+            # Log the recording failure without hiding the original error.
+            logger.exception(
+                "Failed to record remediation failure for approval_id=%s",
+                approval_id,
+            )
 
         raise
 
