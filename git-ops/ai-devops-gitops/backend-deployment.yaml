@@ -48,6 +48,12 @@ spec:
 
             - name: OPENROUTER_MODEL
               value: "nvidia/nemotron-3-ultra-550b-a55b:free"
+       
+            - name: APPROVAL_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: approval-secret
+                  key: APPROVAL_API_TOKEN
 
           # Liveness probe
           livenessProbe:
