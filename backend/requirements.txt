@@ -9,4 +9,4 @@ redis==8.2.0
 prometheus-fastapi-instrumentator==8.1.1
 fastembed==0.9.1
 numpy==2.2.6
-
+kubernetes==37.0.3
