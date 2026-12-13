@@ -7,7 +7,7 @@ load_dotenv()
 API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL_NAME = os.getenv(
     "OPENROUTER_MODEL",
-    "google/gemma-4-26b-a4b-it:free"
+    "nvidia/nemotron-3-ultra-550b-a55b:free"
 )
 
 if not API_KEY:

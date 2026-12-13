@@ -221,7 +221,24 @@
       <!-- Input area -->
 
       <div class="input-wrapper">
+        <!-- AI Mode Selector -->
+        <div class="mode-selector">
+          <button
+            id="chat-mode-btn"
+            class="mode-btn active"
+            onclick="setChatMode('chat')"
+           >
+            General Chat
+           </button>
 
+           <button
+             id="rag-mode-btn"
+             class="mode-btn"
+             onclick="setChatMode('rag')"
+            >
+             📚 Knowledge Base (RAG)
+            </button>
+         </div>
         <div class="input-glass">
 
           <textarea

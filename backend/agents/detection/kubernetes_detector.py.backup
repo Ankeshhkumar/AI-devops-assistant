@@ -1,0 +1,178 @@
+
+from kubernetes import client, config
+from kubernetes.config.config_exception import ConfigException
+
+from agents.config import KUBERNETES_NAMESPACE
+from agents.models import DetectedIssue
+
+
+def load_kubernetes_config():
+    """Load Kubernetes configuration for local or in-cluster execution."""
+
+    try:
+        config.load_incluster_config()
+    except ConfigException:
+        config.load_kube_config()
+
+
+def detect_kubernetes_issues(payload=None):
+    """
+    Detect Kubernetes issues using read-only API operations.
+
+    Supported detections:
+    - CrashLoopBackOff
+    - ImagePullBackOff
+    - Pending pods
+    - Unavailable deployment replicas
+    - NotReady nodes
+    """
+
+    payload = payload or {}
+
+    namespace = payload.get(
+        "namespace",
+        KUBERNETES_NAMESPACE
+    )
+
+    load_kubernetes_config()
+
+    core_api = client.CoreV1Api()
+    apps_api = client.AppsV1Api()
+
+    issues = []
+
+    # 1. Detect unhealthy pods
+    pods = core_api.list_namespaced_pod(
+        namespace=namespace
+    )
+
+    for pod in pods.items:
+
+        pod_name = pod.metadata.name
+
+        container_statuses = (
+            pod.status.container_statuses or []
+        )
+
+        for container in container_statuses:
+
+            waiting = container.state.waiting
+
+            if not waiting:
+                continue
+
+            reason = waiting.reason
+
+            if reason == "CrashLoopBackOff":
+                issues.append(
+                    DetectedIssue(
+                        source="Kubernetes",
+                        resource_name=pod_name,
+                        namespace=namespace,
+                        issue_type="CrashLoopBackOff",
+                        severity="HIGH",
+                        description=(
+                            f"Container {container.name} in pod "
+                            f"{pod_name} is in CrashLoopBackOff."
+                        )
+                    )
+                )
+
+            elif reason == "ImagePullBackOff":
+                issues.append(
+                    DetectedIssue(
+                        source="Kubernetes",
+                        resource_name=pod_name,
+                        namespace=namespace,
+                        issue_type="ImagePullBackOff",
+                        severity="HIGH",
+                        description=(
+                            f"Container {container.name} in pod "
+                            f"{pod_name} cannot pull its image."
+                        )
+                    )
+                )
+
+        # Detect pending pods
+        if pod.status.phase == "Pending":
+            issues.append(
+                DetectedIssue(
+                    source="Kubernetes",
+                    resource_name=pod_name,
+                    namespace=namespace,
+                    issue_type="Pending",
+                    severity="MEDIUM",
+                    description=(
+                        f"Pod {pod_name} is in Pending state."
+                    )
+                )
+            )
+
+    # 2. Detect deployments with unavailable replicas
+    deployments = apps_api.list_namespaced_deployment(
+        namespace=namespace
+    )
+
+    for deployment in deployments.items:
+
+        desired = deployment.spec.replicas or 0
+        available = deployment.status.available_replicas or 0
+        unavailable = desired - available
+
+        if unavailable > 0:
+            issues.append(
+                DetectedIssue(
+                    source="Kubernetes",
+                    resource_name=deployment.metadata.name,
+                    namespace=namespace,
+                    issue_type="UnavailableReplicas",
+                    severity="HIGH",
+                    description=(
+                        f"Deployment {deployment.metadata.name} "
+                        f"has {unavailable} unavailable replicas. "
+                        f"Desired: {desired}, Available: {available}."
+                    )
+                )
+            )
+
+    # 3. Detect NotReady nodes
+    nodes = core_api.list_node()
+
+    for node in nodes.items:
+
+        conditions = node.status.conditions or []
+
+        ready_condition = next(
+            (
+                condition
+                for condition in conditions
+                if condition.type == "Ready"
+            ),
+            None
+        )
+
+        if ready_condition and ready_condition.status != "True":
+            issues.append(
+                DetectedIssue(
+                    source="Kubernetes",
+                    resource_name=node.metadata.name,
+                    namespace=None,
+                    issue_type="NotReady",
+                    severity="CRITICAL",
+                    description=(
+                        f"Node {node.metadata.name} "
+                        f"is not Ready. "
+                        f"Reason: {ready_condition.reason or 'Unknown'}."
+                    )
+                )
+            )
+
+    return {
+        "namespace": namespace,
+        "total_issues": len(issues),
+        "issues": [
+            issue.model_dump(mode="json")
+            for issue in issues
+        ]
+    }
+

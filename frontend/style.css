@@ -1594,3 +1594,131 @@ body {
   background: rgba(0, 200, 255, 0.3);
 
 }
+
+/* =========================================================
+   AI MODE SELECTOR
+   ========================================================= */
+
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.mode-btn {
+    padding: 9px 17px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(7, 15, 31, 0.72);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mode-btn:hover {
+    color: #ffffff;
+    border-color: rgba(0, 200, 255, 0.4);
+    background: rgba(0, 150, 255, 0.12);
+}
+
+.mode-btn.active {
+    color: #ffffff;
+    background: linear-gradient(
+        110deg,
+        rgba(14, 165, 233, 0.35),
+        rgba(79, 70, 229, 0.35)
+    );
+    border-color: rgba(0, 200, 255, 0.45);
+    box-shadow: 0 0 20px rgba(0, 160, 255, 0.12);
+}
+
+
+/* =========================================================
+   RAG SOURCE REFERENCES
+   ========================================================= */
+
+.rag-sources {
+    width: min(760px, 78%);
+    margin: 10px 0 0 44px;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(0, 150, 220, 0.07);
+    border: 1px solid rgba(0, 200, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.rag-sources-heading {
+    margin-bottom: 10px;
+    color: #70e5ff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rag-source-item {
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rag-source-title {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.rag-source-section {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.rag-source-similarity {
+    margin-top: 5px;
+    color: #63d9a5;
+    font-size: 10px;
+}
+
+.rag-source-item a {
+    display: inline-block;
+    margin-top: 5px;
+    margin-right: 10px;
+    color: #65dfff;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.rag-source-item a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   RESPONSIVE RAG UI
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .mode-selector {
+        gap: 7px;
+    }
+
+    .mode-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .rag-sources {
+        width: calc(100% - 44px);
+        margin-left: 44px;
+        padding: 11px;
+    }
+}
+

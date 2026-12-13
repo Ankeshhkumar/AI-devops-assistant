@@ -1,3 +1,4 @@
+
 /* =========================================================
    AI DEVOPS ASSISTANT
    Frontend Controller
@@ -14,6 +15,8 @@ const API_BASE_URL = "http://localhost:30007";
 let historyData = [];
 
 let activeHistoryIndex = null;
+
+let chatMode = "chat";
 
 
 /* =========================================================
@@ -35,6 +38,38 @@ const searchInput =
 
 const sendButton =
     document.getElementById("send-btn");
+
+
+/* =========================================================
+   CHAT MODE SELECTOR
+   ========================================================= */
+
+function setChatMode(mode) {
+
+    chatMode = mode;
+
+    const chatButton =
+        document.getElementById("chat-mode-btn");
+
+    const ragButton =
+        document.getElementById("rag-mode-btn");
+
+    chatButton.classList.toggle(
+        "active",
+        mode === "chat"
+    );
+
+    ragButton.classList.toggle(
+        "active",
+        mode === "rag"
+    );
+
+    input.placeholder =
+        mode === "rag"
+            ? "Ask a question about your knowledge base..."
+            : "Ask anything about DevOps...";
+
+}
 
 
 /* =========================================================
@@ -283,7 +318,6 @@ function newChat() {
 
 }
 
-
 /* =========================================================
    SEND MESSAGE
    ========================================================= */
@@ -338,9 +372,20 @@ async function sendMessage() {
 
     try {
 
+        const isRagMode = chatMode === "rag";
+
+        const endpoint = isRagMode
+            ? "/rag/ask"
+            : "/chat";
+
+        const payload = isRagMode
+            ? { question: userText }
+            : { query: userText };
+
+
         const response =
             await fetch(
-                `${API_BASE_URL}/chat`,
+                `${API_BASE_URL}${endpoint}`,
                 {
                     method: "POST",
 
@@ -349,9 +394,7 @@ async function sendMessage() {
                             "application/json"
                     },
 
-                    body: JSON.stringify({
-                        query: userText
-                    })
+                    body: JSON.stringify(payload)
                 }
             );
 
@@ -375,18 +418,33 @@ async function sendMessage() {
         }
 
 
-        addBotMessage(
-            data.response
-        );
+        if (isRagMode) {
+
+            addBotMessage(
+                data.answer,
+                data.sources || []
+            );
+
+        } else {
+
+            addBotMessage(
+                data.response
+            );
+
+        }
 
 
         scrollToBottom();
 
 
-        // Refresh history so the
-        // sidebar contains the new chat.
+        // Refresh existing history only for General Chat.
+        // RAG uses a separate endpoint and is not stored by /history.
 
-        await loadHistory();
+        if (!isRagMode) {
+
+            await loadHistory();
+
+        }
 
 
     } catch (error) {
@@ -458,7 +516,7 @@ function addUserMessage(text) {
    ADD BOT MESSAGE
    ========================================================= */
 
-function addBotMessage(text) {
+function addBotMessage(text, sources = []) {
 
     const row =
         document.createElement("div");
@@ -483,9 +541,143 @@ function addBotMessage(text) {
     message.className =
         "message";
 
-
     message.textContent =
-        text;
+        text ?? "";
+
+
+    // Display source details for RAG answers.
+
+    if (Array.isArray(sources) && sources.length > 0) {
+
+        const sourcesContainer =
+            document.createElement("div");
+
+        sourcesContainer.className =
+            "rag-sources";
+
+
+        const heading =
+            document.createElement("div");
+
+        heading.className =
+            "rag-sources-heading";
+
+        heading.textContent =
+            "📚 Knowledge Base Sources";
+
+        sourcesContainer.appendChild(
+            heading
+        );
+
+
+        sources.forEach((source, index) => {
+
+            const sourceItem =
+                document.createElement("div");
+
+            sourceItem.className =
+                "rag-source-item";
+
+
+            const title =
+                document.createElement("div");
+
+            title.className =
+                "rag-source-title";
+
+            const citation =
+                source.citation ?? index + 1;
+
+            title.textContent =
+                `[${citation}] ${source.title || "Knowledge Base Document"}`;
+
+            sourceItem.appendChild(title);
+
+
+            if (source.section) {
+
+                const section =
+                    document.createElement("div");
+
+                section.className =
+                    "rag-source-section";
+
+                section.textContent =
+                    source.section;
+
+                sourceItem.appendChild(section);
+
+            }
+
+
+            if (typeof source.similarity === "number") {
+
+                const similarity =
+                    document.createElement("div");
+
+                similarity.className =
+                    "rag-source-similarity";
+
+                similarity.textContent =
+                    `Similarity: ${Math.round(source.similarity * 100)}%`;
+
+                sourceItem.appendChild(similarity);
+
+            }
+
+
+            if (Array.isArray(source.source_urls)) {
+
+                source.source_urls.forEach(url => {
+
+                    try {
+
+                        const parsedUrl =
+                            new URL(url);
+
+                        if (
+                            parsedUrl.protocol !== "https:" &&
+                            parsedUrl.protocol !== "http:"
+                        ) {
+                            return;
+                        }
+
+                        const link =
+                            document.createElement("a");
+
+                        link.href = parsedUrl.href;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.textContent = "Open source documentation";
+
+                        sourceItem.appendChild(link);
+
+                    } catch (error) {
+
+                        console.warn(
+                            "Invalid RAG source URL:",
+                            url
+                        );
+
+                    }
+
+                });
+
+            }
+
+
+            sourcesContainer.appendChild(
+                sourceItem
+            );
+
+        });
+
+
+        message.appendChild(
+            sourcesContainer
+        );
+
+    }
 
 
     row.appendChild(
@@ -502,7 +694,6 @@ function addBotMessage(text) {
     );
 
 }
-
 
 /* =========================================================
    TYPING INDICATOR
@@ -783,7 +974,6 @@ function getHistoryIcon(query) {
 
 }
 
-
 /* =========================================================
    TRUNCATE
    ========================================================= */
@@ -932,3 +1122,4 @@ window.addEventListener(
 
     }
 );
+
