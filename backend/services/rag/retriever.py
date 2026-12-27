@@ -8,7 +8,7 @@ from fastembed import TextEmbedding
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
-DATABASE_PATH = BACKEND_DIR / "knowledge_base" / "index" / "rag.db"
+DATABASE_PATH = Path(os.getenv(\n    "RAG_DATABASE_PATH",\n    str(BACKEND_DIR / "knowledge_base" / "index" / "rag.db"),\n))
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 MODEL_CACHE_DIR = os.getenv(
