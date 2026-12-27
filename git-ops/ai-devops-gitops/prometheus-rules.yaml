@@ -1,0 +1,31 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ai-backend
+  labels:
+    release: ai-monitoring
+spec:
+  groups:
+    - name: ai-backend
+      rules:
+        - alert: AIBackendTargetDown
+          expr: up{job="ai-backend-service"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: AI backend metrics target is down
+            description: Prometheus has failed to scrape the AI backend for at least 2 minutes.
+        - alert: AIBackendHighErrorRate
+          expr: |
+            (
+              sum(rate(http_requests_total{status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(http_requests_total[5m])), 1)
+            ) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: AI backend HTTP 5xx rate is elevated
+            description: More than 5 percent of observed backend requests returned 5xx over 5 minutes.
