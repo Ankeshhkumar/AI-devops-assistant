@@ -15,7 +15,7 @@ spec:
       serviceAccountName: ai-backend
       containers:
         - name: backend
-          image: ankeshhkumar/ai-devops-assistant:1d993781893410f70f92a00975d0d4cebdf8b112
+          image: ankeshhkumar/ai-devops-assistant:d1930324bc485cd6d24e3d52e53f0bc7c4623942
           imagePullPolicy: IfNotPresent
 
           ports:
