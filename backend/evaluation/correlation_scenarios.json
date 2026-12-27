@@ -1,0 +1,50 @@
+{
+  "window_minutes_default": 10,
+  "scenarios": [
+    {
+      "id": "C01",
+      "name": "Database saturation drives API errors",
+      "alerts": [
+        {"service":"postgresql","signal":"connection_pool_waiters","direction":"up","minute":0},
+        {"service":"api","signal":"http_5xx_rate","direction":"up","minute":3},
+        {"service":"api","signal":"request_latency_p95","direction":"up","minute":4}
+      ],
+      "expected_links": [["postgresql","api"]],
+      "causal_claim": "Do not infer causality from overlap alone; confirm app dependency and pool evidence."
+    },
+    {
+      "id": "C02",
+      "name": "Redis cache pressure and backend latency",
+      "alerts": [
+        {"service":"redis","signal":"evictions","direction":"up","minute":0},
+        {"service":"redis","signal":"memory_used_ratio","direction":"up","minute":1},
+        {"service":"api","signal":"latency_p95","direction":"up","minute":5}
+      ],
+      "expected_links": [["redis","api"]],
+      "causal_claim": "Test cache dependency and correlate miss ratio/request traces before assigning cause."
+    },
+    {
+      "id": "C03",
+      "name": "Bad rollout appears across delivery and workload telemetry",
+      "alerts": [
+        {"service":"github_actions","signal":"deployment_job_success","value":true,"minute":0},
+        {"service":"argocd","signal":"sync_status","value":"Synced","minute":2},
+        {"service":"kubernetes","signal":"available_replicas","direction":"down","minute":4},
+        {"service":"api","signal":"http_5xx_rate","direction":"up","minute":7}
+      ],
+      "expected_links": [["github_actions","argocd"],["argocd","kubernetes"],["kubernetes","api"]],
+      "causal_claim": "A successful delivery step does not prove application health; inspect image digest, rollout events and pod logs."
+    },
+    {
+      "id": "C04",
+      "name": "Prometheus scrape failure with healthy user traffic",
+      "alerts": [
+        {"service":"prometheus","signal":"target_up","value":false,"minute":0},
+        {"service":"api","signal":"synthetic_probe","value":"healthy","minute":1},
+        {"service":"api","signal":"http_5xx_rate","value":"normal","minute":2}
+      ],
+      "expected_links": [["prometheus","api"]],
+      "causal_claim": "Classify as telemetry-path failure unless separate evidence shows application impact."
+    }
+  ]
+}
