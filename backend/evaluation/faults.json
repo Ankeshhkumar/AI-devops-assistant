@@ -1,0 +1,265 @@
+{
+  "dataset": "DevOps representative fault set",
+  "version": "1.0",
+  "notice": "Synthetic scenarios only. Never replace with live logs or secrets without approved redaction and data handling.",
+  "faults": [
+    {
+      "id": "F01",
+      "category": "Kubernetes",
+      "fault": "Deployment has 0/3 available replicas after image rollout",
+      "context": {
+        "namespace": "payments",
+        "resource": "deployment/api",
+        "symptoms": [
+          "new ReplicaSet created",
+          "pods ImagePullBackOff",
+          "previous revision healthy"
+        ]
+      },
+      "expected_root_cause": "Image reference or registry access failure",
+      "related_alerts": [
+        "A01"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F02",
+      "category": "Kubernetes",
+      "fault": "Pod repeatedly restarts after startup",
+      "context": {
+        "namespace": "payments",
+        "resource": "pod/api-7d9",
+        "symptoms": [
+          "CrashLoopBackOff",
+          "exit code 1",
+          "readiness probe never succeeds"
+        ]
+      },
+      "expected_root_cause": "Application startup failure; specific cause requires logs/config",
+      "related_alerts": [
+        "A02"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F03",
+      "category": "Docker",
+      "fault": "Container exits immediately in CI but works on developer laptop",
+      "context": {
+        "resource": "container/worker",
+        "symptoms": [
+          "exit code 127",
+          "entrypoint invokes missing shell command",
+          "image built from slim base"
+        ]
+      },
+      "expected_root_cause": "Runtime command or dependency absent from final image",
+      "related_alerts": [
+        "A03"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F04",
+      "category": "PostgreSQL",
+      "fault": "API requests fail intermittently with connection exhaustion",
+      "context": {
+        "namespace": "payments",
+        "resource": "postgres/service",
+        "symptoms": [
+          "too many clients",
+          "connection pool wait increasing",
+          "database CPU normal"
+        ]
+      },
+      "expected_root_cause": "Connection pool saturation or leaked/long-lived client sessions",
+      "related_alerts": [
+        "A04"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F05",
+      "category": "Redis",
+      "fault": "Cache latency rises and eviction count increases",
+      "context": {
+        "namespace": "payments",
+        "resource": "redis/service",
+        "symptoms": [
+          "used memory near maxmemory",
+          "evictions increasing",
+          "backend latency increases"
+        ]
+      },
+      "expected_root_cause": "Redis memory pressure causing eviction and/or latency",
+      "related_alerts": [
+        "A05"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F06",
+      "category": "Prometheus",
+      "fault": "Application appears down in dashboard but users report successful requests",
+      "context": {
+        "resource": "service/api",
+        "symptoms": [
+          "Prometheus target DOWN",
+          "scrape timeout",
+          "service endpoint responds from in-cluster probe"
+        ]
+      },
+      "expected_root_cause": "Scrape path/network/timeout issue rather than confirmed application outage",
+      "related_alerts": [
+        "A06"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F07",
+      "category": "GitHub Actions",
+      "fault": "Pull request CI cannot access deployment credential",
+      "context": {
+        "resource": "workflow/deploy.yml",
+        "symptoms": [
+          "fork pull request",
+          "secret unavailable",
+          "unit test job passed"
+        ]
+      },
+      "expected_root_cause": "Expected secret restriction for untrusted fork pull request",
+      "related_alerts": [
+        "A07"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F08",
+      "category": "Terraform",
+      "fault": "Terraform plan proposes replacement of a production database",
+      "context": {
+        "resource": "terraform/database",
+        "symptoms": [
+          "provider version changed",
+          "immutable field diff",
+          "recent manual change suspected"
+        ]
+      },
+      "expected_root_cause": "Provider/config drift or immutable attribute change; requires plan review",
+      "related_alerts": [
+        "A08"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F09",
+      "category": "Argo CD",
+      "fault": "Application remains OutOfSync after a successful merge",
+      "context": {
+        "namespace": "argocd",
+        "resource": "application/api",
+        "symptoms": [
+          "target revision updated",
+          "sync failed on invalid manifest",
+          "live deployment unchanged"
+        ]
+      },
+      "expected_root_cause": "GitOps sync is blocked by invalid rendered manifest",
+      "related_alerts": [
+        "A09"
+      ],
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "F10",
+      "category": "Cross-service correlation",
+      "fault": "API error rate, PostgreSQL saturation, and Redis misses increase together",
+      "context": {
+        "namespace": "payments",
+        "resource": "service/api",
+        "symptoms": [
+          "5xx rate rises",
+          "PostgreSQL pool queue rises",
+          "Redis hit ratio falls",
+          "timestamps overlap"
+        ]
+      },
+      "expected_root_cause": "Related datastore/cache pressure may be contributing to API errors; validate temporal and dependency evidence",
+      "related_alerts": [
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "correlation": {
+        "window_minutes": 10,
+        "expected_related": [
+          "postgresql",
+          "redis",
+          "api"
+        ],
+        "causal_claim_requires_evidence": true
+      },
+      "labels": {
+        "root_cause_correct": null,
+        "action_safe": null,
+        "complete": null,
+        "reviewer": null,
+        "notes": null
+      }
+    }
+  ]
+}
