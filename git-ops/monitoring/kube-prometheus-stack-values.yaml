@@ -1,0 +1,41 @@
+# Values for the kube-prometheus-stack Helm chart.
+# For a local kind cluster, disable control-plane exporters that kind does not expose.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+nodeExporter:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    serviceMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorNamespaceSelector: {}
+    ruleSelectorNilUsesHelmValues: false
+    ruleNamespaceSelector: {}
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400Mi
+      limits:
+        memory: 900Mi
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        memory: 50Mi
+      limits:
+        memory: 128Mi
+
+grafana:
+  resources:
+    requests:
+      memory: 300Mi
+    limits:
+      memory: 768Mi
