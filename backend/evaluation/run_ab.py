@@ -4,12 +4,14 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BACKEND = HERE.parent
 REPO_ROOT = BACKEND.parent
+sys.path.insert(0, str(BACKEND))
 FAULTS_PATH = HERE / "faults.json"
 RUNBOOKS_PATH = HERE / "runbook_knowledge_base"
 RUNS_DIR = HERE / "runs"
