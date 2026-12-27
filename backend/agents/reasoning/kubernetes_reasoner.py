@@ -173,6 +173,9 @@ troubleshooting actions.
         ],
         temperature=0.1,
         max_tokens=1500,
+        extra_body={
+            "reasoning": {"effort": "none"}
+        },
     )
 
     answer = response.choices[0].message.content

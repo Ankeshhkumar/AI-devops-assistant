@@ -7,7 +7,7 @@ load_dotenv()
 API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL_NAME = os.getenv(
     "OPENROUTER_MODEL",
-    "nvidia/nemotron-3-ultra-550b-a55b:free"
+    "nvidia/nemotron-3.5-lightning:free"
 )
 
 if not API_KEY:
@@ -49,6 +49,9 @@ def get_ai_response(query: str):
             ],
             temperature=0.2,
             max_tokens=1024,
+            extra_body={
+                "reasoning": {"effort": "none"}
+            },
         )
 
         choice = response.choices[0]

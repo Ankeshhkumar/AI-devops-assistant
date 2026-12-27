@@ -78,6 +78,9 @@ Provide an evidence-grounded answer with citations.
         ],
         temperature=0.1,
         max_tokens=1200,
+        extra_body={
+            "reasoning": {"effort": "none"}
+        },
     )
 
     answer = response.choices[0].message.content

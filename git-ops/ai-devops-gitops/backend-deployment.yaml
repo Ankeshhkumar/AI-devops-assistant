@@ -47,7 +47,7 @@ spec:
                   key: OPENROUTER_API_KEY
 
             - name: OPENROUTER_MODEL
-              value: "nvidia/nemotron-3-ultra-550b-a55b:free"
+              value: "nvidia/nemotron-3.5-lightning:free"
        
             - name: APPROVAL_API_TOKEN
               valueFrom:
