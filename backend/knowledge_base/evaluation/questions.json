@@ -1,68 +1,666 @@
-
 {
   "dataset_name": "AI DevOps Assistant RAG Evaluation",
-  "version": "1.0",
+  "version": "3.0",
   "questions": [
     {
       "id": 1,
-      "question": "How do I troubleshoot a Kubernetes pod stuck in Pending state?",
-      "expected_section": "2. Pod Stuck in Pending",
-      "expected_keywords": ["describe pod", "events", "scheduling"]
+      "category": "Kubernetes",
+      "question": "How do I investigate a Kubernetes pod stuck in Pending?",
+      "expected_section": "Scheduling, resources, and evictions",
+      "expected_keywords": [
+        "describe pod",
+        "requests",
+        "scheduling"
+      ]
     },
     {
       "id": 2,
-      "question": "What does CrashLoopBackOff mean in Kubernetes?",
+      "category": "Kubernetes",
+      "question": "What should I check for CrashLoopBackOff?",
       "expected_section": "4. CrashLoopBackOff",
-      "expected_keywords": ["container", "restarts", "previous logs"]
+      "expected_keywords": [
+        "previous",
+        "logs",
+        "exit code"
+      ]
     },
     {
       "id": 3,
-      "question": "How can I investigate an ImagePullBackOff error?",
+      "category": "Kubernetes",
+      "question": "How can I troubleshoot ImagePullBackOff?",
       "expected_section": "3. ImagePullBackOff",
-      "expected_keywords": ["image", "registry", "pull"]
+      "expected_keywords": [
+        "image",
+        "registry",
+        "credentials"
+      ]
     },
     {
       "id": 4,
-      "question": "Which command shows detailed information about a Kubernetes pod?",
-      "expected_section": "1. Initial Investigation",
-      "expected_keywords": ["kubectl describe pod"]
+      "category": "Kubernetes",
+      "question": "Why does my service have no endpoints?",
+      "expected_section": "Service has no working endpoints",
+      "expected_keywords": [
+        "selector",
+        "endpointslice",
+        "ready"
+      ]
     },
     {
       "id": 5,
-      "question": "How can I check logs from a previously crashed container?",
-      "expected_section": "4. CrashLoopBackOff",
-      "expected_keywords": ["kubectl logs", "--previous"]
+      "category": "Kubernetes",
+      "question": "What do I check when a deployment rollout is stuck?",
+      "expected_section": "Deployment rollout is stuck",
+      "expected_keywords": [
+        "rollout status",
+        "replicaset",
+        "events"
+      ]
     },
     {
       "id": 6,
-      "question": "How do I view Kubernetes events sorted by timestamp?",
-      "expected_section": "1. Initial Investigation",
-      "expected_keywords": ["kubectl get events", "sort-by"]
+      "category": "Kubernetes",
+      "question": "How do readiness and liveness probe failures differ?",
+      "expected_section": "Readiness or liveness probe failures",
+      "expected_keywords": [
+        "readiness",
+        "liveness",
+        "restarts"
+      ]
     },
     {
       "id": 7,
-      "question": "How can I check restart history for a Kubernetes pod?",
-      "expected_section": "4. CrashLoopBackOff",
-      "expected_keywords": ["restart count", "describe pod"]
+      "category": "Kubernetes",
+      "question": "How do I investigate a PVC that remains Pending?",
+      "expected_section": "Persistent volume claim is pending",
+      "expected_keywords": [
+        "storageclass",
+        "provisioner",
+        "pvc"
+      ]
     },
     {
       "id": 8,
-      "question": "What should I investigate when a Kubernetes container repeatedly crashes?",
-      "expected_section": "4. CrashLoopBackOff",
-      "expected_keywords": ["exit code", "application logs", "container configuration"]
+      "category": "Docker",
+      "question": "What should I collect when a Docker container keeps exiting?",
+      "expected_section": "Container exits or restarts",
+      "expected_keywords": [
+        "docker inspect",
+        "docker logs",
+        "exit code"
+      ]
     },
     {
       "id": 9,
-      "question": "How can I troubleshoot a pod that cannot download its container image?",
-      "expected_section": "3. ImagePullBackOff",
-      "expected_keywords": ["image name", "registry", "image pull"]
+      "category": "Docker",
+      "question": "How do I find why a Docker image build failed or is too large?",
+      "expected_section": "Image build fails or image is unexpectedly large",
+      "expected_keywords": [
+        "docker history",
+        "dockerignore",
+        "build context"
+      ]
     },
     {
       "id": 10,
-      "question": "What information should I collect before troubleshooting a failing pod?",
-      "expected_section": "1. Initial Investigation",
-      "expected_keywords": ["pod status", "events", "logs"]
+      "category": "Docker",
+      "question": "Why can containers not connect to each other by localhost?",
+      "expected_section": "Port or connectivity problems",
+      "expected_keywords": [
+        "localhost",
+        "service name",
+        "network"
+      ]
+    },
+    {
+      "id": 11,
+      "category": "Docker",
+      "question": "How can I investigate Docker disk and volume usage safely?",
+      "expected_section": "Disk, volumes, and permissions",
+      "expected_keywords": [
+        "docker system df",
+        "volume",
+        "prune"
+      ]
+    },
+    {
+      "id": 12,
+      "category": "GitHub Actions",
+      "question": "Why did my GitHub Actions workflow not run?",
+      "expected_section": "Workflow was not triggered",
+      "expected_keywords": [
+        "branch",
+        "path",
+        "event"
+      ]
+    },
+    {
+      "id": 13,
+      "category": "GitHub Actions",
+      "question": "Why are repository secrets missing in a workflow?",
+      "expected_section": "Secrets or permissions are missing",
+      "expected_keywords": [
+        "fork",
+        "permissions",
+        "secret values"
+      ]
+    },
+    {
+      "id": 14,
+      "category": "GitHub Actions",
+      "question": "How can I debug tests that fail only in CI?",
+      "expected_section": "Tests pass locally but fail in CI",
+      "expected_keywords": [
+        "runtime",
+        "environment variables",
+        "parallelism"
+      ]
+    },
+    {
+      "id": 15,
+      "category": "Prometheus",
+      "question": "How do I investigate a Prometheus target that is down?",
+      "expected_section": "Target is down or missing",
+      "expected_keywords": [
+        "targets",
+        "scrape",
+        "DNS"
+      ]
+    },
+    {
+      "id": 16,
+      "category": "Prometheus",
+      "question": "Why does a Prometheus query return no data?",
+      "expected_section": "Query returns no data or an unexpected value",
+      "expected_keywords": [
+        "label matchers",
+        "time range",
+        "series"
+      ]
+    },
+    {
+      "id": 17,
+      "category": "Prometheus",
+      "question": "How should I troubleshoot an alert that is not firing?",
+      "expected_section": "Alert does not fire or resolve",
+      "expected_keywords": [
+        "evaluation",
+        "for duration",
+        "labels"
+      ]
+    },
+    {
+      "id": 18,
+      "category": "PostgreSQL",
+      "question": "How do I diagnose PostgreSQL connection failures?",
+      "expected_section": "Connection failures",
+      "expected_keywords": [
+        "DNS",
+        "authentication",
+        "max_connections"
+      ]
+    },
+    {
+      "id": 19,
+      "category": "PostgreSQL",
+      "question": "How should I investigate slow PostgreSQL queries?",
+      "expected_section": "Slow query or elevated latency",
+      "expected_keywords": [
+        "query plan",
+        "lock waits",
+        "EXPLAIN ANALYZE"
+      ]
+    },
+    {
+      "id": 20,
+      "category": "PostgreSQL",
+      "question": "What should I check for PostgreSQL lock contention?",
+      "expected_section": "Lock contention",
+      "expected_keywords": [
+        "blocked",
+        "blocking",
+        "long transactions"
+      ]
+    },
+    {
+      "id": 21,
+      "category": "Redis",
+      "question": "How can I investigate Redis high latency?",
+      "expected_section": "High latency",
+      "expected_keywords": [
+        "latency",
+        "INFO",
+        "SCAN"
+      ]
+    },
+    {
+      "id": 22,
+      "category": "Redis",
+      "question": "What do Redis evictions mean and what should I inspect?",
+      "expected_section": "Memory pressure and evictions",
+      "expected_keywords": [
+        "maxmemory",
+        "eviction policy",
+        "cache"
+      ]
+    },
+    {
+      "id": 23,
+      "category": "Terraform",
+      "question": "What should I do when Terraform reports a state lock?",
+      "expected_section": "State lock or concurrent run",
+      "expected_keywords": [
+        "lock",
+        "stale",
+        "force-unlock"
+      ]
+    },
+    {
+      "id": 24,
+      "category": "Terraform",
+      "question": "How do I investigate unexpected Terraform resource changes?",
+      "expected_section": "Unexpected resource changes or drift",
+      "expected_keywords": [
+        "plan",
+        "drift",
+        "workspace"
+      ]
+    },
+    {
+      "id": 25,
+      "category": "Git",
+      "question": "How do I safely resolve Git merge conflicts?",
+      "expected_section": "Merge conflict",
+      "expected_keywords": [
+        "git status",
+        "conflict markers",
+        "abort"
+      ]
+    },
+    {
+      "id": 26,
+      "category": "Git",
+      "question": "What should I do when Git rejects a push as non-fast-forward?",
+      "expected_section": "Push rejected or branch diverged",
+      "expected_keywords": [
+        "git fetch",
+        "remote",
+        "force pushing"
+      ]
+    },
+    {
+      "id": 27,
+      "category": "Kubernetes",
+      "question": "How do I check whether a Kubernetes deployment has all desired replicas available?",
+      "expected_section": "Deployment rollout is stuck",
+      "expected_keywords": [
+        "available replicas",
+        "rollout status",
+        "deployment"
+      ]
+    },
+    {
+      "id": 28,
+      "category": "Kubernetes",
+      "question": "What information should I gather before changing a Kubernetes workload?",
+      "expected_section": "Establish scope and capture evidence",
+      "expected_keywords": [
+        "context",
+        "namespace",
+        "events"
+      ]
+    },
+    {
+      "id": 29,
+      "category": "Kubernetes",
+      "question": "How do I investigate resource pressure and evictions on a node?",
+      "expected_section": "Scheduling, resources, and evictions",
+      "expected_keywords": [
+        "allocatable",
+        "evicted",
+        "requests"
+      ]
+    },
+    {
+      "id": 30,
+      "category": "Kubernetes",
+      "question": "What should I verify when a pod cannot mount its volume?",
+      "expected_section": "Persistent volume claim is pending",
+      "expected_keywords": [
+        "PVC",
+        "storage class",
+        "events"
+      ]
+    },
+    {
+      "id": 31,
+      "category": "Kubernetes",
+      "question": "Why might a pod not receive a ConfigMap or Secret value?",
+      "expected_section": "ConfigMaps, Secrets, and configuration",
+      "expected_keywords": [
+        "namespace",
+        "keys",
+        "container start"
+      ]
+    },
+    {
+      "id": 32,
+      "category": "Docker",
+      "question": "How do I inspect a container's configured command and mounts?",
+      "expected_section": "Container exits or restarts",
+      "expected_keywords": [
+        "docker inspect",
+        "entrypoint",
+        "mounts"
+      ]
+    },
+    {
+      "id": 33,
+      "category": "Docker",
+      "question": "How should I troubleshoot an unhealthy Docker health check?",
+      "expected_section": "Health check reports unhealthy",
+      "expected_keywords": [
+        "health check",
+        "timeout",
+        "endpoint"
+      ]
+    },
+    {
+      "id": 34,
+      "category": "Docker",
+      "question": "What should I check when a Docker Compose service cannot reach another service?",
+      "expected_section": "Port or connectivity problems",
+      "expected_keywords": [
+        "service name",
+        "container port",
+        "network"
+      ]
+    },
+    {
+      "id": 35,
+      "category": "Docker",
+      "question": "How can I investigate a Docker daemon failure?",
+      "expected_section": "Docker daemon or runtime unavailable",
+      "expected_keywords": [
+        "daemon",
+        "logs",
+        "disk space"
+      ]
+    },
+    {
+      "id": 36,
+      "category": "Docker",
+      "question": "How do I reduce Docker image size without breaking runtime dependencies?",
+      "expected_section": "Image build fails or image is unexpectedly large",
+      "expected_keywords": [
+        "multi-stage",
+        "base image",
+        "runtime"
+      ]
+    },
+    {
+      "id": 37,
+      "category": "GitHub Actions",
+      "question": "How should I find the root cause of a failed workflow run?",
+      "expected_section": "Find the first failing step",
+      "expected_keywords": [
+        "first failing step",
+        "commit SHA",
+        "logs"
+      ]
+    },
+    {
+      "id": 38,
+      "category": "GitHub Actions",
+      "question": "How do I troubleshoot GitHub Actions artifact or cache misses?",
+      "expected_section": "Artifact or cache problems",
+      "expected_keywords": [
+        "cache",
+        "artifact",
+        "path"
+      ]
+    },
+    {
+      "id": 39,
+      "category": "GitHub Actions",
+      "question": "What should I inspect when a deployment job fails on its runner?",
+      "expected_section": "Runner or deployment step fails",
+      "expected_keywords": [
+        "runner",
+        "environment",
+        "commit"
+      ]
+    },
+    {
+      "id": 40,
+      "category": "GitHub Actions",
+      "question": "How can I reduce GitHub Actions workflow security risk?",
+      "expected_section": "Reliable workflow practices",
+      "expected_keywords": [
+        "least privilege",
+        "commit SHA",
+        "permissions"
+      ]
+    },
+    {
+      "id": 41,
+      "category": "Prometheus",
+      "question": "What can cause a Prometheus metric to be missing?",
+      "expected_section": "Metric is missing",
+      "expected_keywords": [
+        "export",
+        "relabeling",
+        "labels"
+      ]
+    },
+    {
+      "id": 42,
+      "category": "Prometheus",
+      "question": "How do I troubleshoot Prometheus storage growth or high cardinality?",
+      "expected_section": "High cardinality or storage pressure",
+      "expected_keywords": [
+        "series",
+        "retention",
+        "labels"
+      ]
+    },
+    {
+      "id": 43,
+      "category": "Prometheus",
+      "question": "What details should I collect for a Prometheus scrape error?",
+      "expected_section": "Safe investigation",
+      "expected_keywords": [
+        "target URL",
+        "scrape error",
+        "configuration"
+      ]
+    },
+    {
+      "id": 44,
+      "category": "PostgreSQL",
+      "question": "How do I investigate PostgreSQL disk capacity problems?",
+      "expected_section": "Disk usage and capacity",
+      "expected_keywords": [
+        "WAL",
+        "filesystem",
+        "disk"
+      ]
+    },
+    {
+      "id": 45,
+      "category": "PostgreSQL",
+      "question": "What should I inspect when PostgreSQL replication is lagging?",
+      "expected_section": "Replication or recovery concerns",
+      "expected_keywords": [
+        "replication lag",
+        "WAL",
+        "standby"
+      ]
+    },
+    {
+      "id": 46,
+      "category": "PostgreSQL",
+      "question": "Is EXPLAIN ANALYZE safe to use on every query?",
+      "expected_section": "Slow query or elevated latency",
+      "expected_keywords": [
+        "executes",
+        "side effects",
+        "query plan"
+      ]
+    },
+    {
+      "id": 47,
+      "category": "Redis",
+      "question": "How do I investigate Redis connection errors from an application?",
+      "expected_section": "Connection errors",
+      "expected_keywords": [
+        "DNS",
+        "network",
+        "authentication"
+      ]
+    },
+    {
+      "id": 48,
+      "category": "Redis",
+      "question": "Why might Redis cache values be stale or missing?",
+      "expected_section": "Cache misses or stale data",
+      "expected_keywords": [
+        "TTL",
+        "key",
+        "invalidation"
+      ]
+    },
+    {
+      "id": 49,
+      "category": "Redis",
+      "question": "How should I investigate Redis replication or persistence errors?",
+      "expected_section": "Replication or persistence issues",
+      "expected_keywords": [
+        "replication",
+        "AOF",
+        "backup"
+      ]
+    },
+    {
+      "id": 50,
+      "category": "Terraform",
+      "question": "What should I check when terraform plan shows unexpected replacement?",
+      "expected_section": "Unexpected resource changes or drift",
+      "expected_keywords": [
+        "plan",
+        "provider",
+        "workspace"
+      ]
+    },
+    {
+      "id": 51,
+      "category": "Terraform",
+      "question": "How do I debug Terraform backend initialization errors?",
+      "expected_section": "Backend or provider initialization errors",
+      "expected_keywords": [
+        "backend",
+        "provider",
+        "credentials"
+      ]
+    },
+    {
+      "id": 52,
+      "category": "Terraform",
+      "question": "Why should Terraform state files be protected?",
+      "expected_section": "State recovery and secrets",
+      "expected_keywords": [
+        "secrets",
+        "backup",
+        "encryption"
+      ]
+    },
+    {
+      "id": 53,
+      "category": "Git",
+      "question": "How can I recover a recent commit that seems lost locally?",
+      "expected_section": "Detached HEAD or lost commit",
+      "expected_keywords": [
+        "reflog",
+        "branch",
+        "commit"
+      ]
+    },
+    {
+      "id": 54,
+      "category": "Git",
+      "question": "What should I do if a secret was committed to Git?",
+      "expected_section": "Accidentally staged or committed a file",
+      "expected_keywords": [
+        "rotate",
+        "revoke",
+        "history"
+      ]
+    },
+    {
+      "id": 55,
+      "category": "Git",
+      "question": "How should I troubleshoot Git authentication failures?",
+      "expected_section": "Authentication and remote errors",
+      "expected_keywords": [
+        "credential helper",
+        "SSH",
+        "permissions"
+      ]
+    },
+    {
+      "id": 56,
+      "category": "Git",
+      "question": "Which commands help review a change before committing?",
+      "expected_section": "Safe habits",
+      "expected_keywords": [
+        "git diff",
+        "git status",
+        "diff --check"
+      ]
+    },
+    {
+      "id": 57,
+      "category": "Cross-tool",
+      "question": "Why should I verify the active environment before running infrastructure commands?",
+      "expected_section": "Establish repository and branch state",
+      "expected_keywords": [
+        "intended",
+        "context",
+        "branch"
+      ]
+    },
+    {
+      "id": 58,
+      "category": "Cross-tool",
+      "question": "What evidence is useful before restarting a production service?",
+      "expected_section": "Safe response",
+      "expected_keywords": [
+        "logs",
+        "timestamps",
+        "reversible"
+      ]
+    },
+    {
+      "id": 59,
+      "category": "Cross-tool",
+      "question": "How should I share troubleshooting logs that may contain secrets?",
+      "expected_section": "Safe handling and escalation",
+      "expected_keywords": [
+        "redact",
+        "credentials",
+        "sensitive"
+      ]
+    },
+    {
+      "id": 60,
+      "category": "Cross-tool",
+      "question": "Why should destructive cleanup be avoided as an initial troubleshooting step?",
+      "expected_section": "Safe habits",
+      "expected_keywords": [
+        "destructive",
+        "inspect",
+        "recovery"
+      ]
     }
   ]
 }
-
