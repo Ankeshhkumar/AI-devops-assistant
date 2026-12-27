@@ -59,3 +59,6 @@ docker-compose.override.yml
 .venv-test/
 backend/venv/
 backend/__pycache__/
+# Evaluation artifacts (contain prompts and model responses)
+backend/evaluation/runs/
+backend/evaluation/runbooks.sqlite3
